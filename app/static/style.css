@@ -1,0 +1,644 @@
+/* app/static/style.css */
+
+/* ============================================
+   CSS Variables & Reset
+   ============================================ */
+:root {
+  --primary-color: #4a90d9;
+  --primary-dark: #357abd;
+  --secondary-color: #6c757d;
+  --success-color: #28a745;
+  --danger-color: #dc3545;
+  --warning-color: #ffc107;
+  --dark-color: #1a1a2e;
+  --darker-color: #16213e;
+  --light-color: #f8f9fa;
+  --text-color: #e4e4e4;
+  --text-muted: #a0a0a0;
+  --border-color: #2d3748;
+  --card-bg: #1e2a3a;
+  --input-bg: #2d3748;
+
+  --threat-color: #ff4444;
+  --hostage-color: #ffdd00;
+  --bystander-color: #4488ff;
+  --weapon-color: #ff8c00;
+
+  --border-radius: 12px;
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(
+    135deg,
+    var(--dark-color) 0%,
+    var(--darker-color) 100%
+  );
+  color: var(--text-color);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+/* ============================================
+   Layout
+   ============================================ */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, var(--primary-color), #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+header .subtitle {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+}
+
+main {
+  flex: 1;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: 40px;
+}
+
+/* ============================================
+   Cards
+   ============================================ */
+.upload-card,
+.processing-card {
+  background: rgba(30, 42, 58, 0.72);
+  border-radius: var(--border-radius);
+  padding: 40px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(160, 160, 160, 0.2);
+}
+
+.results-section {
+  padding: 8px 0;
+}
+
+.upload-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 40px;
+}
+
+.upload-card {
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+}
+
+.upload-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+}
+
+.upload-card h2 {
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+
+.upload-card > p {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+/* ============================================
+   File Input
+   ============================================ */
+.file-input-wrapper {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.file-input-wrapper input[type="file"] {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.file-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px;
+  border: 2px dashed var(--border-color);
+  border-radius: var(--border-radius);
+  background: var(--input-bg);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.file-label:hover {
+  border-color: var(--primary-color);
+  background: rgba(74, 144, 217, 0.1);
+}
+
+.file-icon {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.file-text {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.file-hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.selected-file {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 15px;
+  background: rgba(74, 144, 217, 0.1);
+  border: 1px solid var(--primary-color);
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
+}
+
+.file-name {
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.file-size {
+  color: var(--text-muted);
+}
+
+/* ============================================
+   Buttons
+   ============================================ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color) 0%, #a855f7 100%);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(74, 144, 217, 0.4);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   Features Grid
+   ============================================ */
+.features-section,
+.output-section {
+  margin-bottom: 40px;
+}
+
+.features-section h3,
+.output-section h3,
+.download-section h3,
+.legend-section h3,
+.preview-section h3 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 1.5rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+
+.feature-card {
+  background: transparent;
+  border: 1px solid transparent;
+  border-top-color: var(--border-color);
+  border-radius: 10px;
+  padding: 20px 16px;
+  text-align: center;
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  transform: none;
+  background: rgba(74, 144, 217, 0.08);
+  border-color: var(--primary-color);
+}
+
+.feature-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.feature-card h4 {
+  margin-bottom: 10px;
+  color: var(--text-color);
+}
+
+.feature-card p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   Output List
+   ============================================ */
+.output-list {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.output-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 18px 8px;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+  margin-bottom: 0;
+}
+
+.output-icon {
+  font-size: 2rem;
+}
+
+.output-info strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.output-info p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   Processing Page
+   ============================================ */
+.processing-section {
+  display: flex;
+  justify-content: center;
+}
+
+.processing-card {
+  max-width: 500px;
+  width: 100%;
+  text-align: center;
+}
+
+.processing-animation {
+  margin-bottom: 30px;
+}
+
+.spinner {
+  width: 80px;
+  height: 80px;
+  border: 4px solid var(--border-color);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.filename {
+  color: var(--text-muted);
+  margin-bottom: 30px;
+}
+
+.progress-container {
+  margin-bottom: 30px;
+}
+
+.progress-bar {
+  height: 20px;
+  background: var(--input-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-color), #a855f7);
+  border-radius: 10px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  color: var(--text-muted);
+}
+
+.processing-steps {
+  text-align: left;
+  margin-bottom: 30px;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 12px 0;
+  opacity: 0.5;
+  transition: var(--transition);
+}
+
+.step.active {
+  opacity: 1;
+}
+
+.step-icon {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--input-bg);
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+
+.step.active .step-icon {
+  background: var(--primary-color);
+}
+
+.processing-note {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ============================================
+   Results Page
+   ============================================ */
+.success-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
+  background: rgba(40, 167, 69, 0.1);
+  border: 1px solid var(--success-color);
+  border-radius: var(--border-radius);
+  margin-bottom: 40px;
+}
+
+.success-icon {
+  font-size: 3rem;
+}
+
+.success-text h2 {
+  color: var(--success-color);
+  margin-bottom: 5px;
+}
+
+.success-text p {
+  color: var(--text-muted);
+}
+
+.preview-section {
+  margin-bottom: 40px;
+}
+
+.video-container {
+  background: #000;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.video-container video {
+  display: block;
+}
+
+.download-section {
+  margin-bottom: 40px;
+}
+
+.download-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.download-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px;
+  background: rgba(45, 55, 72, 0.45);
+  border: 1px solid rgba(160, 160, 160, 0.2);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--text-color);
+  transition: var(--transition);
+}
+
+.download-card:hover {
+  transform: none;
+  background: rgba(74, 144, 217, 0.1);
+  border-color: var(--primary-color);
+}
+
+.download-icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.download-info {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.download-info p {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-top: 5px;
+}
+
+.download-btn {
+  padding: 10px 20px;
+  background: var(--primary-color);
+  color: white;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* ============================================
+   Legend
+   ============================================ */
+.legend-section {
+  margin-bottom: 40px;
+}
+
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 10px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 14px 10px;
+  background: transparent;
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0;
+}
+
+.legend-color {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.legend-label {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.legend-desc {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  margin-left: auto;
+}
+
+/* ============================================
+   Action Section
+   ============================================ */
+.action-section {
+  text-align: center;
+  padding: 20px 0;
+}
+
+/* ============================================
+   Alerts
+   ============================================ */
+.alert {
+  padding: 15px 20px;
+  border-radius: var(--border-radius);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.alert-error {
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid var(--danger-color);
+  color: var(--danger-color);
+}
+
+.alert-success {
+  background: rgba(40, 167, 69, 0.1);
+  border: 1px solid var(--success-color);
+  color: var(--success-color);
+}
+
+.close-btn {
+  cursor: pointer;
+  font-size: 1.5rem;
+  opacity: 0.7;
+  transition: var(--transition);
+}
+
+.close-btn:hover {
+  opacity: 1;
+}
+
+/* ============================================
+   Responsive
+   ============================================ */
+@media (max-width: 768px) {
+  header h1 {
+    font-size: 1.8rem;
+  }
+
+  .upload-card,
+  .processing-card {
+    padding: 25px;
+  }
+
+  .file-label {
+    padding: 25px;
+  }
+
+  .success-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .legend-desc {
+    display: none;
+  }
+
+  .download-grid {
+    grid-template-columns: 1fr;
+  }
+}

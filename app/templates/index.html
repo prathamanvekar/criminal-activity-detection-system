@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Criminal Activity Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎥 Criminal Activity Detection</h1>
+            <p class="subtitle">Video-Based Weapon Detection & Role Assignment</p>
+        </header>
+
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }}">
+                        {{ message }}
+                        <span class="close-btn" onclick="this.parentElement.remove()">×</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <main>
+            <div class="upload-section">
+                <div class="upload-card">
+                    <div class="upload-icon">📁</div>
+                    <h2>Upload Surveillance Video</h2>
+                    <p>Upload a CCTV video to detect weapons, track people, and assign criminal roles.</p>
+
+                    <form action="{{ url_for('upload_video') }}" method="POST" enctype="multipart/form-data" id="uploadForm">
+                        <div class="file-input-wrapper">
+                            <input type="file" name="video" id="videoFile" accept=".mp4,.avi,.mov,.mkv,.wmv" required>
+                            <label for="videoFile" class="file-label">
+                                <span class="file-icon">🎬</span>
+                                <span class="file-text">Choose video file</span>
+                                <span class="file-hint">MP4, AVI, MOV, MKV, WMV (max 500MB)</span>
+                            </label>
+                        </div>
+
+                        <div class="selected-file" id="selectedFile" style="display: none;">
+                            <span class="file-name" id="fileName"></span>
+                            <span class="file-size" id="fileSize"></span>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" id="submitBtn" disabled>
+                            <span class="btn-icon">🚀</span>
+                            <span class="btn-text">Start Processing</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="features-section">
+                <h3>What This System Does</h3>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🔫</div>
+                        <h4>Weapon Detection</h4>
+                        <p>Detects guns and weapons in surveillance footage using YOLOv8</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">👥</div>
+                        <h4>Person Tracking</h4>
+                        <p>Tracks individuals across frames with consistent IDs</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🎭</div>
+                        <h4>Role Assignment</h4>
+                        <p>Assigns Threat, Hostage, or Bystander roles based on proximity</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔗</div>
+                        <h4>Relation Extraction</h4>
+                        <p>Identifies spatial and contact relationships between objects</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="output-section">
+                <h3>Generated Outputs</h3>
+                <div class="output-list">
+                    <div class="output-item">
+                        <span class="output-icon">🎥</span>
+                        <div class="output-info">
+                            <strong>Annotated Video</strong>
+                            <p>Video with colored bounding boxes (Red=Threat, Yellow=Hostage, Blue=Bystander, Orange=Weapon)</p>
+                        </div>
+                    </div>
+                    <div class="output-item">
+                        <span class="output-icon">📄</span>
+                        <div class="output-info">
+                            <strong>roles.txt</strong>
+                            <p>Frame-by-frame role assignments with bounding box coordinates</p>
+                        </div>
+                    </div>
+                    <div class="output-item">
+                        <span class="output-icon">📄</span>
+                        <div class="output-info">
+                            <strong>relations.txt</strong>
+                            <p>Spatial, contact, and attention relations between detected objects</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Criminal Activity Detection System | Built with YOLOv8 + Flask</p>
+        </footer>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('videoFile');
+        const selectedFile = document.getElementById('selectedFile');
+        const fileName = document.getElementById('fileName');
+        const fileSize = document.getElementById('fileSize');
+        const submitBtn = document.getElementById('submitBtn');
+        const uploadForm = document.getElementById('uploadForm');
+
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const file = this.files[0];
+                fileName.textContent = file.name;
+                fileSize.textContent = formatFileSize(file.size);
+                selectedFile.style.display = 'flex';
+                submitBtn.disabled = false;
+            } else {
+                selectedFile.style.display = 'none';
+                submitBtn.disabled = true;
+            }
+        });
+
+        uploadForm.addEventListener('submit', function(e) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="btn-icon">⏳</span><span class="btn-text">Uploading...</span>';
+        });
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+    </script>
+</body>
+</html>

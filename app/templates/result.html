@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Results - Criminal Activity Detection</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>🎥 Criminal Activity Detection</h1>
+        <p class="subtitle">Processing Complete</p>
+      </header>
+
+      <main>
+        <div class="results-section">
+          <div class="success-banner">
+            <span class="success-icon">✅</span>
+            <div class="success-text">
+              <h2>Processing Complete!</h2>
+              <p>{{ job.filename }}</p>
+            </div>
+          </div>
+
+          <!-- Download Section -->
+          <div class="download-section">
+            <h3>📥 Download Results</h3>
+            <div class="download-grid">
+              <a
+                href="{{ url_for('download_file', job_id=job_id, file_type='video') }}"
+                class="download-card"
+              >
+                <div class="download-icon">🎥</div>
+                <div class="download-info">
+                  <strong>Annotated Video</strong>
+                  <p>Video with bounding boxes and role labels</p>
+                </div>
+                <span class="download-btn">Download MP4</span>
+              </a>
+
+              <a
+                href="{{ url_for('download_file', job_id=job_id, file_type='roles') }}"
+                class="download-card"
+              >
+                <div class="download-icon">📄</div>
+                <div class="download-info">
+                  <strong>Roles Log</strong>
+                  <p>Frame-by-frame role assignments</p>
+                </div>
+                <span class="download-btn">Download TXT</span>
+              </a>
+
+              <a
+                href="{{ url_for('download_file', job_id=job_id, file_type='relations') }}"
+                class="download-card"
+              >
+                <div class="download-icon">📄</div>
+                <div class="download-info">
+                  <strong>Relations Log</strong>
+                  <p>Object relationships per frame</p>
+                </div>
+                <span class="download-btn">Download TXT</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Legend -->
+          <div class="legend-section">
+            <h3>🎨 Color Legend</h3>
+            <div class="legend-grid">
+              <div class="legend-item">
+                <span class="legend-color" style="background: #ff0000"></span>
+                <span class="legend-label">Threat (Red)</span>
+                <span class="legend-desc"
+                  >Person holding or closest to weapon</span
+                >
+              </div>
+              <div class="legend-item">
+                <span class="legend-color" style="background: #ffff00"></span>
+                <span class="legend-label">Hostage (Yellow)</span>
+                <span class="legend-desc">Person closest to threat</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-color" style="background: #0000ff"></span>
+                <span class="legend-label">Bystander (Blue)</span>
+                <span class="legend-desc">Other persons in scene</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-color" style="background: #ffa500"></span>
+                <span class="legend-label">Weapon (Orange)</span>
+                <span class="legend-desc">Detected weapons/guns</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Process Another -->
+          <div class="action-section">
+            <a href="{{ url_for('index') }}" class="btn btn-primary">
+              <span class="btn-icon">📁</span>
+              <span class="btn-text">Process Another Video</span>
+            </a>
+          </div>
+        </div>
+      </main>
+
+      <footer>
+        <p>Criminal Activity Detection System | Built with YOLOv8 + Flask</p>
+      </footer>
+    </div>
+  </body>
+</html>

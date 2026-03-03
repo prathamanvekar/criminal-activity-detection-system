@@ -1,0 +1,16 @@
+# Core ML
+torch
+torchvision
+ultralytics
+
+# Video/Image Processing
+opencv-python
+numpy
+
+# Flask Web App
+flask
+werkzeug
+
+# Utilities
+tqdm
+pyyaml
